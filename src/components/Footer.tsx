@@ -1,10 +1,11 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { services } from '@/data/services';
 
 const Footer = () => {
     return (
-        <footer className="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+        <footer className="bg-slate-950 text-slate-400 pt-16 pb-24 border-t border-slate-900">
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
                     <div className="lg:col-span-1">
@@ -59,8 +60,23 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className="border-t border-slate-900 pt-8 text-center text-sm text-slate-600">
-                    <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Todos los derechos reservados.</p>
+                <div className="flex flex-col gap-4 border-t border-slate-900 pt-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-center sm:text-left">&copy; {new Date().getFullYear()} {siteConfig.name}. Todos los derechos reservados.</p>
+                    <a
+                        href="https://www.godatify.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 shrink-0 items-center gap-2 self-end whitespace-nowrap rounded-sm text-slate-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-400 sm:self-auto"
+                    >
+                        <span>Desarrollado por</span>
+                        <Image
+                            src="/logos/datify-white.png"
+                            alt="Datify"
+                            width={96}
+                            height={40}
+                            className="h-10 w-24"
+                        />
+                    </a>
                 </div>
             </div>
         </footer>
